@@ -1,0 +1,79 @@
+-- Loading Screen GUI
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local UICorner = Instance.new("UICorner")
+local Logo = Instance.new("ImageLabel")
+local Title = Instance.new("TextLabel")
+local SubTitle = Instance.new("TextLabel")
+local LoadingBar = Instance.new("Frame")
+local LoadingFill = Instance.new("Frame")
+local UICorner2 = Instance.new("UICorner")
+local UICorner3 = Instance.new("UICorner")
+
+-- Parent GUI
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
+
+-- Main Frame
+Frame.Parent = ScreenGui
+Frame.AnchorPoint = Vector2.new(0.5, 0.5)
+Frame.Position = UDim2.new(0.5, 0, 0.5, 0)
+Frame.Size = UDim2.new(0.4, 0, 0.25, 0) -- not full screen, just like Makuscripts
+Frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0) -- black background
+
+UICorner.CornerRadius = UDim.new(0, 12)
+UICorner.Parent = Frame
+
+-- Logo (your uploaded decal)
+Logo.Parent = Frame
+Logo.BackgroundTransparency = 1
+Logo.Size = UDim2.new(0.25, 0, 0.7, 0)
+Logo.Position = UDim2.new(0.05, 0, 0.15, 0)
+Logo.Image = "rbxassetid://118626464249056" -- ✅ Your decal here
+
+-- Title
+Title.Parent = Frame
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0.35, 0, 0.15, 0)
+Title.Size = UDim2.new(0.6, 0, 0.25, 0)
+Title.Font = Enum.Font.SourceSansBold
+Title.Text = "Youtube: DenoScripts"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextScaled = true
+
+-- Subtitle
+SubTitle.Parent = Frame
+SubTitle.BackgroundTransparency = 1
+SubTitle.Position = UDim2.new(0.35, 0, 0.45, 0)
+SubTitle.Size = UDim2.new(0.6, 0, 0.2, 0)
+SubTitle.Font = Enum.Font.SourceSans
+SubTitle.Text = "Subscribe To DenoScripts"
+SubTitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+SubTitle.TextScaled = true
+
+-- Loading Bar Background
+LoadingBar.Parent = Frame
+LoadingBar.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+LoadingBar.Position = UDim2.new(0.05, 0, 0.75, 0)
+LoadingBar.Size = UDim2.new(0.9, 0, 0.1, 0)
+
+UICorner2.CornerRadius = UDim.new(0, 8)
+UICorner2.Parent = LoadingBar
+
+-- Loading Fill
+LoadingFill.Parent = LoadingBar
+LoadingFill.BackgroundColor3 = Color3.fromRGB(138, 43, 226) -- purple bar
+LoadingFill.Size = UDim2.new(0, 0, 1, 0)
+
+UICorner3.CornerRadius = UDim.new(0, 8)
+UICorner3.Parent = LoadingFill
+
+-- Animate Loading (25 seconds)
+for i = 1, 100 do
+	LoadingFill:TweenSize(UDim2.new(i/100, 0, 1, 0), "Out", "Quad", 0.25, true)
+	wait(0.25) -- 100 steps × 0.25 sec = 25 seconds
+end
+
+-- Remove loading screen
+wait(1)
+ScreenGui:Destroy()
